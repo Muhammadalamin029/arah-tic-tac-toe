@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Arah Tic Tac Toe",
+    "slug": "arah-tic-tac-toe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "arahtictactoe",
+    "userInterfaceStyle": "automatic",
+    "primaryColor": "#0F766E",
+    "android": {
+      "package": "com.arah.tictactoe",
+      "versionCode": 1
+    },
+    "plugins": [
+      "expo-splash-screen",
+      "expo-system-ui"
+    ],
+    "owner": "ameenumhusah"
+  }
+}
