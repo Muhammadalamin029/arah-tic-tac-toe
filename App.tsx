@@ -9,7 +9,7 @@ import {
   View,
   useColorScheme,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 type Mark = 'X' | 'O';
 type Cell = Mark | null;
@@ -98,6 +98,14 @@ const DARK = {
 };
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Game />
+    </SafeAreaProvider>
+  );
+}
+
+function Game() {
   const systemScheme = useColorScheme();
   const [darkMode, setDarkMode] = useState(systemScheme === 'dark');
   const c = darkMode ? DARK : LIGHT;
@@ -116,18 +124,6 @@ export default function App() {
   const status = result
     ? result === 'Draw' ? "It's a draw!" : result === 'O' && mode === 'computer' ? 'Computer wins' : `${result} wins!`
     : isComputerTurn ? 'Computer is thinking…' : mode === 'computer' ? 'Your turn — you are X' : `Player ${turn === 'X' ? '1' : '2'}'s turn`;
-
-  function finishRound(nextBoard: Cell[]) {
-    const outcome = getWinner(nextBoard);
-    setBoard(nextBoard);
-    if (outcome) {
-      setScores(prev => ({ ...prev, [outcome]: prev[outcome] + 1 }));
-      const label = outcome === 'Draw' ? 'Draw' : `${outcome} won`;
-      setHistory(prev => [`Game ${round} · ${label}`, ...prev].slice(0, 6));
-    } else {
-      setTurn('O');
-    }
-  }
 
   function play(index: number) {
     if (board[index] || result || isComputerTurn) return;

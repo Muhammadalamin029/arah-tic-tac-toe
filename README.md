@@ -18,8 +18,10 @@ npx expo start
 
 ## Android builds
 ```bash
-npx eas build --platform android --profile preview
-npx eas build --platform android --profile production
+npx eas build --platform android --profile preview      # installable APK for testing
+npx eas build --platform android --profile production   # .aab for Google Play
 ```
+
+See [PUBLISHING.md](PUBLISHING.md) for the full Google Play release checklist.
 
 The Android application ID is `com.arah.tictactoe`.
